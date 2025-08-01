@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+    
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a56d4;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      perspective: 1000px;
+    }
+
+    .register-container {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 420px;
+      transform-style: preserve-3d;
+      transition: all 0.5s ease;
+    }
+    
+    .register-container:hover {
+      transform: translateY(-5px) rotateX(2deg) rotateY(2deg);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2);
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #2b2d42;
+      font-weight: 600;
+      font-size: 1.8rem;
+      transform: translateZ(30px);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #4a5568;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transform: translateZ(20px);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background: #f8fafc;
+      transform-style: preserve-3d;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+      outline: none;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+      transform: translateZ(10px);
+    }
+
+    .form-group input:hover {
+      transform: translateY(-2px) translateZ(5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+      transform-style: preserve-3d;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px) translateZ(10px);
+      box-shadow: 0 10px 25px rgba(67, 97, 238, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px) translateZ(5px);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+      color: #718096;
+      transform: translateZ(20px);
+    }
+
+    .login-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+      color: var(--primary-dark);
+    }
+    
+    /* Floating animation for container */
+    @keyframes float {
+      0% {
+        transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotateX(1deg) rotateY(1deg);
+      }
+      100% {
+        transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+      }
+    }
+    
+    .register-container {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    /* 3D depth effect for form elements */
+    .form-group::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 5%;
+      width: 90%;
+      height: 10px;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 50%;
+      filter: blur(5px);
+      transform: translateZ(-20px);
+      z-index: -1;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group:hover::after {
+      opacity: 1;
+      transform: translateZ(-10px);
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <h2>Create Account</h2>
+    <form action="register.php" method="POST">
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" name="confirm" required>
+      </div>
+
+      <button type="submit" class="submit-btn">Register</button>
+
+      <div class="login-link">
+        Already have an account? <a href="login.php">Login here</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
